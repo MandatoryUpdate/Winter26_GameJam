@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.Events;
 
 public class Objects_Interactable_Manager : MonoBehaviour
 {
@@ -17,12 +18,19 @@ public class Objects_Interactable_Manager : MonoBehaviour
     [SerializeField] float timeToSpawn;
     public bool shouldThisEvenWork = true;
 
+    private ScoreManager scoreManager;
+
 
     //For respawn calculations
     private float currentSpawnTime;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    //Essentially just checks to see if there's pre-existing values for health and lifetime, as well as setting the default launch stuff
+
+
     private void Start()
     {
+        scoreManager = GetComponent<ScoreManager>();
         _mainCamera = Camera.main;
         if (minHealthValue <= 0 || maxHealthValue <=0)
         {
@@ -37,17 +45,21 @@ public class Objects_Interactable_Manager : MonoBehaviour
         shouldSpawn = false;
         currentSpawnTime = timeToSpawn;
     }
+
+    //Public method (accessible outside of just the class) that controls whether or not the Object Interactable Object Manager should be spawning something 
     public void setShouldThisEvenWork(bool value)
     {
         shouldThisEvenWork = value;
+        Debug.Log("Will this make objects: " + value);
     }
 
+    //Private return method that checks whether or not Object Manager should be spawning something
     private bool checkShouldWork()
     {
         return shouldThisEvenWork;
     }
 
-
+    //Spawns a new object
     private void SpawnObject()
     {
         if (prefab)
@@ -65,6 +77,7 @@ public class Objects_Interactable_Manager : MonoBehaviour
 
     }
 
+    //Returns the current object that the Object Interactable Manager spawned
     public Base_Object_System ReturnCurrentStats()
     {
         if(currentObjectStatistics)
@@ -79,7 +92,7 @@ public class Objects_Interactable_Manager : MonoBehaviour
         {
             if(currentObjectStatistics.InteractionStatus())
             {
-                ScoreManager.instance.AdjustTimeTill(TTKObject);
+                scoreManager.AdjustTimeTill(TTKObject);
                 TTKObject -= Time.deltaTime;
                 currentObjectStatistics.setTimeAmount(Mathf.Clamp(TTKObject, 0, TTKObject));
                 CheckCurrentObjectStatus();
@@ -124,14 +137,14 @@ public class Objects_Interactable_Manager : MonoBehaviour
     {
         if(succsessfulDeath)
         {
-            ScoreManager.instance.addPoints(currentObjectStatistics.returnPoints());
+            scoreManager.addPoints(currentObjectStatistics.returnPoints());
         }
         else
         {
-         ScoreManager.instance.addFailedItem();
+            scoreManager.addFailedItem();
 
         }
-        ScoreManager.instance.AdjustTimeTill(0);
+        scoreManager.AdjustTimeTill(0);
         Destroy(currentObject);
         currentObjectStatistics = null;
         currentObject = null;

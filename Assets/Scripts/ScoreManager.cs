@@ -3,25 +3,29 @@ using TMPro;
 
 public class ScoreManager : MonoBehaviour
 {
-    public static ScoreManager instance;
 
     public TMP_Text scoreText;
     public TMP_Text failedItemsText;
     public TMP_Text TimeTillText;
+    [SerializeField] int maxAllowedLost;
+    private MenuManager menuManager;
+    private Objects_Interactable_Manager objectManager;
 
     int points = 0;
     int failedItems = 0;
 
-    private void Awake()
-    {
-        instance = this;
-    }
 
     private void Start()
     {
+        menuManager = GetComponent<MenuManager>();
+        objectManager = GetComponent<Objects_Interactable_Manager>();
         scoreText.text = points.ToString() + " POINTS";
         TimeTillText.text = "Time Till Death: ";
         failedItemsText.text = failedItems.ToString() + " failed items";
+        if (maxAllowedLost <= 0)
+        {
+            maxAllowedLost = 3;
+        }
     }
 
     public void addPoints(int pointsToAdd)
@@ -36,6 +40,7 @@ public class ScoreManager : MonoBehaviour
     {
         failedItems++;
         failedItemsText.text = failedItems.ToString() + " failed items";
+        checkLossStatus();
 
     }
 
@@ -49,6 +54,15 @@ public class ScoreManager : MonoBehaviour
         else
         {
           TimeTillText.text = "Time Till Death: ";
+        }
+    }
+
+    private void checkLossStatus()
+    {
+        if(failedItems >= maxAllowedLost)
+        {
+            objectManager.setShouldThisEvenWork(false);
+            menuManager.setLoseMenu(points);
         }
     }
 }

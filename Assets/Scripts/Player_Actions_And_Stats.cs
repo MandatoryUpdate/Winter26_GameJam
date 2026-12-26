@@ -5,7 +5,9 @@ public class PlayerInputs : MonoBehaviour
 {
     private Camera _mainCamera;
     [SerializeField] int playerDamage;
-
+    private bool canAttack;
+    [SerializeField] float AttackPerSecond;
+    private float timeTillAttack;
 
     private void Awake()
     {
@@ -14,6 +16,12 @@ public class PlayerInputs : MonoBehaviour
         {
             playerDamage = 10;
         }
+        if(AttackPerSecond <=0)
+        {
+            AttackPerSecond = 50;
+        }
+        timeTillAttack = AttackPerSecond;
+        canAttack = true;
     }
 
     public void OnClick(InputAction.CallbackContext context)
@@ -28,11 +36,46 @@ public class PlayerInputs : MonoBehaviour
         if (!rayHit.collider) return;
 
         //Check to see if the referenced object has the Base_Object_Health component
-        var referencedObjectHealth = rayHit.collider.gameObject.GetComponent<Base_Object_System>();
+
+            var referencedObjectHealth = rayHit.collider.gameObject.GetComponent<Base_Object_System>();
+
+            if (referencedObjectHealth != null)
+            {
+                if(canAttack)
+                {
+                    referencedObjectHealth.takeDamage(playerDamage);
+                    canAttack = false;
+
+                }
+                
+            }
+
+            
+
         
-        if (referencedObjectHealth != null)
+    }
+
+    private float returnTTA()
+    {
+        return timeTillAttack;
+    }
+
+    private void setTTA(float value)
+    {
+        timeTillAttack = value;
+    }
+
+    private void Update()
+    {
+        if(!canAttack && timeTillAttack <= 0)
         {
-            referencedObjectHealth.takeDamage(playerDamage);
+            canAttack = true;
+            timeTillAttack = AttackPerSecond;
+        }
+        else if(!canAttack && timeTillAttack >=0)
+        {
+            timeTillAttack -= Time.deltaTime;
+           
         }
     }
 }
