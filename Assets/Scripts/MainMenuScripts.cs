@@ -40,6 +40,5 @@ public class MainMenuScripts : MonoBehaviour
         SaveData tempData = new SaveData();
         FileManager.WriteToFile("PlayerSave01", tempData.toJson());
         pointText.text = "Total Points: 0";
-        Application.Quit();
     }
 }
