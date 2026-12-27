@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 207975471}
   - component: {fileID: 207975473}
   - component: {fileID: 207975474}
+  - component: {fileID: 207975475}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -152,9 +153,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Objects_Interactable_Manager
   prefab: {fileID: 9006519111334044840, guid: e5c92db77d2969e4dac4c41601cfbcd9, type: 3}
   minHealthValue: 2
-  maxHealthValue: 2
-  minLifetime: 15
-  maxLifetime: 20
+  maxHealthValue: 3
+  minLifetime: 25
+  maxLifetime: 30
   timeToSpawn: 1
   shouldThisEvenWork: 1
 --- !u!4 &207975472
@@ -202,6 +203,25 @@ MonoBehaviour:
   failedItemsText: {fileID: 805240502}
   TimeTillText: {fileID: 796478206}
   maxAllowedLost: 1
+--- !u!114 &207975475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 207975470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 063e75f1b4017294f846f08165e623d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FileManager
+  playerData:
+    m_PlayerData:
+      ClickPerSecondBonus: 0
+      totalPoints: 0
+      attackBonus: 0
+      TTKBonus: 0
+    playerInventory: []
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

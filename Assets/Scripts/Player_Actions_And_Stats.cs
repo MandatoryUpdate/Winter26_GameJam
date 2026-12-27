@@ -55,6 +55,12 @@ public class PlayerInputs : MonoBehaviour
         
     }
 
+    public void resetAttackState()
+    {
+        canAttack = true;
+        timeTillAttack = AttackPerSecond;
+    }    
+
     private float returnTTA()
     {
         return timeTillAttack;

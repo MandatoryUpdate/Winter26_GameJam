@@ -101,6 +101,7 @@ public class Objects_Interactable_Manager : MonoBehaviour
         else if(shouldSpawn)
         {
             SpawnObject();
+            FindAnyObjectByType<PlayerInputs>().resetAttackState();
         }
         else if (checkShouldWork())
         {
@@ -135,9 +136,18 @@ public class Objects_Interactable_Manager : MonoBehaviour
 
     private void InvokeDeath(bool succsessfulDeath)
     {
+        FileManager tempFileManager = GetComponent<FileManager>();
+        SaveData tempSaveData = tempFileManager.returnPlayerData();
         if(succsessfulDeath)
         {
-            scoreManager.addPoints(currentObjectStatistics.returnPoints());
+            int objectPoints = currentObjectStatistics.returnPoints();
+            if (tempSaveData != null)
+            {
+                tempSaveData.addPoints(objectPoints);
+                FileManager.WriteToFile("PlayerSave01", tempSaveData.toJson());
+                Debug.Log(tempSaveData.toJson());
+            }
+            scoreManager.addPoints(objectPoints);
         }
         else
         {
