@@ -21,7 +21,7 @@ public class ScoreManager : MonoBehaviour
         objectManager = GetComponent<Objects_Interactable_Manager>();
         scoreText.text = points.ToString() + " POINTS";
         TimeTillText.text = "Time Till Death: ";
-        failedItemsText.text = failedItems.ToString() + " failed items";
+        failedItemsText.text = failedItems.ToString() + "/" + maxAllowedLost.ToString() + " failed items";
         if (maxAllowedLost <= 0)
         {
             maxAllowedLost = 3;
@@ -39,7 +39,7 @@ public class ScoreManager : MonoBehaviour
     public void addFailedItem()
     {
         failedItems++;
-        failedItemsText.text = failedItems.ToString() + " failed items";
+        failedItemsText.text = failedItems.ToString() + "/" + maxAllowedLost.ToString() + " failed items";
         checkLossStatus();
 
     }
