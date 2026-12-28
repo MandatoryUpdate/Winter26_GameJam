@@ -152,10 +152,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Objects_Interactable_Manager
   prefab: {fileID: 9006519111334044840, guid: e5c92db77d2969e4dac4c41601cfbcd9, type: 3}
-  minHealthValue: 2
-  maxHealthValue: 4
-  minLifetime: 10
-  maxLifetime: 15
+  minHealthValue: 1
+  maxHealthValue: 1
+  minLifetime: 2
+  maxLifetime: 3
   timeToSpawn: 1
   shouldThisEvenWork: 1
   objectHealth: {fileID: 712585996}
@@ -203,7 +203,7 @@ MonoBehaviour:
   scoreText: {fileID: 1542334196}
   failedItemsText: {fileID: 805240502}
   TimeTillText: {fileID: 796478206}
-  maxAllowedLost: 2
+  maxAllowedLost: 1
 --- !u!114 &207975475
 MonoBehaviour:
   m_ObjectHideFlags: 0

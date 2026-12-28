@@ -29,16 +29,7 @@ public class ShopMenuScript : MonoBehaviour
         {
             basePrice = 10;
         }
-        tempFileReference = FindAnyObjectByType<FileManager>();
-        tempSaveReference = tempFileReference.playerData;
-
-        playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
-        dmgBonusValue.text = "Dmg Value: " + tempSaveReference.m_PlayerData.attackBonus;
-        TTKBonusValue.text = "TTK Value: " + tempSaveReference.m_PlayerData.TTKBonus;
-        CPSBonusValue.text = "CPS Value: " + tempSaveReference.m_PlayerData.ClickPerSecondBonus;
-        dmgBonusPrice.text = "Dmg Price: " + basePrice * (tempSaveReference.m_PlayerData.attackBonus);
-        TTKBonusPrice.text = "TTK Price: " + basePrice * (tempSaveReference.m_PlayerData.TTKBonus);
-        CPSBonusPrice.text = "CPS Price: " + basePrice * (tempSaveReference.m_PlayerData.ClickPerSecondBonus);
+        cleanStartUp();
         menuManager = FindAnyObjectByType<MenuManager>();
 
     }
@@ -48,79 +39,126 @@ public class ShopMenuScript : MonoBehaviour
     {
         tempFileReference = FindAnyObjectByType<FileManager>();
         tempSaveReference = tempFileReference.playerData;
-        if (tempSaveReference.m_PlayerData.totalPoints > basePrice * (tempSaveReference.m_PlayerData.attackBonus))
+        string pathResult;
+        if (basePrice * (tempSaveReference.m_PlayerData.attackBonus) > 0)
         {
-            tempSaveReference.addDamageBonus(1);
-            tempSaveReference.addPoints(-1 * (int)(basePrice * (tempSaveReference.m_PlayerData.attackBonus)));
+            if (tempSaveReference.m_PlayerData.totalPoints > basePrice * (tempSaveReference.m_PlayerData.attackBonus) + basePrice)
+            {
+                tempSaveReference.addDamageBonus(1);
+                tempSaveReference.addPoints(-1 * (int)(basePrice * (tempSaveReference.m_PlayerData.attackBonus) + basePrice));
 
-            string saveJSON = tempSaveReference.toJson();
-            FileManager.WriteToFile("PlayerSave01", saveJSON);
-            if (saveJSON == "")
-            {
-                Debug.Log("There is no data");
+                string saveJSON = tempSaveReference.toJson();
+                FileManager.WriteToFile("PlayerSave01", saveJSON);
+                FileManager.LoadFromFile("PlayerSave01", out pathResult);
+                tempFileReference.playerData.LoadFromJson(pathResult);
+                tempSaveReference = tempFileReference.playerData;
             }
-            else
-            {
-                Debug.Log(saveJSON);
-            }
-            playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
-            dmgBonusValue.text = "Dmg Value: " + tempSaveReference.m_PlayerData.attackBonus;
-            dmgBonusPrice.text = "Dmg Price: " + basePrice * (tempSaveReference.m_PlayerData.attackBonus);
         }
-        
+        else
+        {
+            if (tempSaveReference.m_PlayerData.totalPoints > basePrice)
+            {
+                tempSaveReference.addDamageBonus(1);
+                tempSaveReference.addPoints(-1 * (int)(basePrice));
+
+                string saveJSON = tempSaveReference.toJson();
+                FileManager.WriteToFile("PlayerSave01", saveJSON);
+                FileManager.LoadFromFile("PlayerSave01", out pathResult);
+                tempFileReference.playerData.LoadFromJson(pathResult);
+                tempSaveReference = tempFileReference.playerData;
+            }
+
+        }
+
+        playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
+        dmgBonusValue.text = "Dmg Value: " + tempSaveReference.m_PlayerData.attackBonus;
+        dmgBonusPrice.text = "Dmg Price: " + (basePrice * (tempSaveReference.m_PlayerData.attackBonus) + basePrice);
     }
 
     public void addTTKBonus()
     {
         tempFileReference = FindAnyObjectByType<FileManager>();
         tempSaveReference = tempFileReference.playerData;
+        string pathResult;
 
-        if (tempSaveReference.m_PlayerData.totalPoints > basePrice * (tempSaveReference.m_PlayerData.TTKBonus))
+        if (basePrice * (tempSaveReference.m_PlayerData.TTKBonus) > 0)
         {
-            tempSaveReference.addTTKBonus(1);
-            tempSaveReference.addPoints(-1 * (int)(basePrice * (tempSaveReference.m_PlayerData.TTKBonus)));
+            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * (tempSaveReference.m_PlayerData.TTKBonus) + basePrice)
+            {
+                tempSaveReference.addTTKBonus(1);
+                tempSaveReference.addPoints(-1 * (int)(basePrice * (tempSaveReference.m_PlayerData.TTKBonus) + basePrice));
 
-            string saveJSON = tempSaveReference.toJson();
-            FileManager.WriteToFile("PlayerSave01", saveJSON);
-            if (saveJSON == "")
-            {
-                Debug.Log("There is no data");
+                string saveJSON = tempSaveReference.toJson();
+                FileManager.WriteToFile("PlayerSave01", saveJSON);
+                FileManager.LoadFromFile("PlayerSave01", out pathResult);
+                tempFileReference.playerData.LoadFromJson(pathResult);
+                tempSaveReference = tempFileReference.playerData;
             }
-            else
-            {
-                Debug.Log(saveJSON);
-            }
-            playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
-            TTKBonusValue.text = "TTK Value: " + tempSaveReference.m_PlayerData.TTKBonus;
-            TTKBonusPrice.text = "TTK Price: " + basePrice * (tempSaveReference.m_PlayerData.TTKBonus);
         }
-        
+        else
+        {
+            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice)
+            {
+                tempSaveReference.addTTKBonus(1);
+                tempSaveReference.addPoints(-1 * (int)(basePrice));
+
+                string saveJSON = tempSaveReference.toJson();
+                FileManager.WriteToFile("PlayerSave01", saveJSON);
+                FileManager.LoadFromFile("PlayerSave01", out pathResult);
+                tempFileReference.playerData.LoadFromJson(pathResult);
+                tempSaveReference = tempFileReference.playerData;
+            }
+
+        }
+
+        playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
+        TTKBonusValue.text = "TTK Value: " + tempSaveReference.m_PlayerData.TTKBonus;
+        TTKBonusPrice.text = "TTK Price: " + (basePrice * (tempSaveReference.m_PlayerData.TTKBonus) + basePrice);
+
+
     }
 
     public void addCPSBonus()
     {
         tempFileReference = FindAnyObjectByType<FileManager>();
         tempSaveReference = tempFileReference.playerData;
-        if (tempSaveReference.m_PlayerData.totalPoints > basePrice * (tempSaveReference.m_PlayerData.ClickPerSecondBonus))
-        {
-            tempSaveReference.addClickBonus(0.1f);
-            tempSaveReference.addPoints(-1 * (int)(basePrice * (tempSaveReference.m_PlayerData.ClickPerSecondBonus)));
-            string saveJSON = tempSaveReference.toJson();
-            FileManager.WriteToFile("PlayerSave01", saveJSON);
-            if (saveJSON == "")
-            {
-                Debug.Log("There is no data");
-            }
-            else
-            {
-                Debug.Log(saveJSON);
-            }
-            playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
-            CPSBonusPrice.text = "CPS Price: " + basePrice * (tempSaveReference.m_PlayerData.ClickPerSecondBonus);
-            CPSBonusValue.text = "CPS Value: " + tempSaveReference.m_PlayerData.ClickPerSecondBonus;
+        string pathResult;
 
+        if (basePrice * (tempSaveReference.m_PlayerData.ClickPerSecondBonus) > 0)
+        {
+            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * ((10*tempSaveReference.m_PlayerData.ClickPerSecondBonus) + basePrice))
+            {
+                tempSaveReference.addClickBonus(0.1f);
+                tempSaveReference.addPoints(-1 * (int)(basePrice * (10 * tempSaveReference.m_PlayerData.ClickPerSecondBonus) + basePrice));
+                string saveJSON = tempSaveReference.toJson();
+                FileManager.WriteToFile("PlayerSave01", saveJSON);
+                FileManager.LoadFromFile("PlayerSave01", out pathResult);
+                tempFileReference.playerData.LoadFromJson(pathResult);
+                tempSaveReference = tempFileReference.playerData;
+
+
+            }
+        }
+        else
+        {
+            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice)
+            {
+                tempSaveReference.addClickBonus(0.1f);
+                tempSaveReference.addPoints(-1 * (int)(basePrice));
+                string saveJSON = tempSaveReference.toJson();
+                FileManager.WriteToFile("PlayerSave01", saveJSON);
+                FileManager.LoadFromFile("PlayerSave01", out pathResult);
+                tempFileReference.playerData.LoadFromJson(pathResult);
+                tempSaveReference = tempFileReference.playerData;
+
+
+            }
 
         }
+
+        playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
+        CPSBonusPrice.text = "CPS Price: " + (basePrice * ((10 * tempSaveReference.m_PlayerData.ClickPerSecondBonus)) + basePrice);
+        CPSBonusValue.text = "CPS Value: " + tempSaveReference.m_PlayerData.ClickPerSecondBonus;
 
     }
 
@@ -131,6 +169,53 @@ public class ShopMenuScript : MonoBehaviour
 
     public void mainMenu()
     {
+        tempFileReference = FindAnyObjectByType<FileManager>();
+        string pathResult;
+        FileManager.LoadFromFile("PlayerSave01", out pathResult);
+        tempFileReference.playerData.LoadFromJson(pathResult);
+        MainMenuScripts shopMenuScript = FindAnyObjectByType<MainMenuScripts>();
+        shopMenuScript.showPlayerPoints();
         menuManager.setPlayMenu();
+    }
+
+    public void cleanStartUp()
+    {
+
+        tempFileReference = FindAnyObjectByType<FileManager>();
+        tempSaveReference = tempFileReference.playerData;
+
+        playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
+        dmgBonusValue.text = "Dmg Value: " + tempSaveReference.m_PlayerData.attackBonus;
+        TTKBonusValue.text = "TTK Value: " + tempSaveReference.m_PlayerData.TTKBonus;
+        CPSBonusValue.text = "CPS Value: " + tempSaveReference.m_PlayerData.ClickPerSecondBonus;
+        if (tempSaveReference.m_PlayerData.attackBonus <= 0)
+        {
+            dmgBonusPrice.text = "Dmg Price: " + basePrice;
+        }
+        else
+        {
+            dmgBonusPrice.text = "Dmg Price: " + (basePrice * (tempSaveReference.m_PlayerData.attackBonus) + basePrice);
+
+        }
+
+        if(tempSaveReference.m_PlayerData.TTKBonus <= 0)
+        {
+            TTKBonusPrice.text = "TTK Price: " + basePrice;
+        }
+        else
+        {
+            TTKBonusPrice.text = "TTK Price: " + (basePrice * (tempSaveReference.m_PlayerData.TTKBonus) + basePrice);
+
+        }
+
+        if (tempSaveReference.m_PlayerData.ClickPerSecondBonus <= 0)
+        {
+            CPSBonusPrice.text = "CPS Price: " + basePrice;
+        }
+        else
+        {
+            CPSBonusPrice.text = "CPS Price: " + (basePrice * ((10 * tempSaveReference.m_PlayerData.ClickPerSecondBonus) + basePrice));
+        }
+        
     }
 }

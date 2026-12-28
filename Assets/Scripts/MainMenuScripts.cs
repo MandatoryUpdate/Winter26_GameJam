@@ -48,6 +48,13 @@ public class MainMenuScripts : MonoBehaviour
     }
     public void openShop()
     {
+        FileManager tempFileReference = FindAnyObjectByType<FileManager>();
+        string pathResult;
+        FileManager.LoadFromFile("PlayerSave01", out pathResult);
+        tempFileReference.playerData.LoadFromJson(pathResult);
+
+        ShopMenuScript shopMenuScript = FindAnyObjectByType<ShopMenuScript>();
+        shopMenuScript.cleanStartUp();
         menuManager.setLoseMenu(0);
     }
 }
