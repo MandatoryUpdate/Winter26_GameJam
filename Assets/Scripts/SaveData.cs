@@ -32,7 +32,7 @@ public class SaveData
         m_PlayerData.totalPoints += value;
     }
 
-    public void addDamagekBonus(int value)
+    public void addDamageBonus(int value)
     {
         m_PlayerData.attackBonus += value;
     }
@@ -42,7 +42,7 @@ public class SaveData
         m_PlayerData.TTKBonus += value;
     }
 
-    public void addClickBonus(int value)
+    public void addClickBonus(float value)
     {
         m_PlayerData.ClickPerSecondBonus += value;
     }

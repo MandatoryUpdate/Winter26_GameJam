@@ -5,11 +5,12 @@ using System.IO;
 
 public class FileManager : MonoBehaviour
 {
-    private SaveData playerData;
+    public SaveData playerData;
     private string pathResult;
 
     private void Awake()
     {
+
         playerData = new SaveData();
 
         LoadFromFile("PlayerSave01", out pathResult);
@@ -56,11 +57,6 @@ public class FileManager : MonoBehaviour
             result = "";
             return false;
         }
-    }
-
-    public SaveData returnPlayerData()
-    {
-        return playerData;
     }
 
 }

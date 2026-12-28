@@ -5,10 +5,14 @@ using TMPro;
 public class MainMenuScripts : MonoBehaviour
 {
     [SerializeField] TMP_Text pointText;
+    private MenuManager menuManager;
+
 
     private void Start()
     {
         showPlayerPoints();
+        menuManager = FindAnyObjectByType<MenuManager>();
+
     }
     public void PlayGame()
     {
@@ -23,10 +27,11 @@ public class MainMenuScripts : MonoBehaviour
     public void showPlayerPoints()
     {
         FileManager tempData = FindAnyObjectByType<FileManager>();
-        SaveData tempDataSave = tempData.returnPlayerData();
+        SaveData tempDataSave = tempData.playerData;
         if(tempDataSave != null)
         {
             pointText.text = "Total Points: " + tempDataSave.m_PlayerData.totalPoints;
+            Debug.Log(tempDataSave.toJson());
         }
         else
         {
@@ -40,5 +45,9 @@ public class MainMenuScripts : MonoBehaviour
         SaveData tempData = new SaveData();
         FileManager.WriteToFile("PlayerSave01", tempData.toJson());
         pointText.text = "Total Points: 0";
+    }
+    public void openShop()
+    {
+        menuManager.setLoseMenu(0);
     }
 }

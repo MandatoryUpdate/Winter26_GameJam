@@ -20,7 +20,8 @@ public class LoseMenuBehavior : MonoBehaviour
 
     public void MainMenu()
     {
-        FileManager tempManagerReference = GetComponent<FileManager>();
         SceneManager.LoadScene("MainMenuScene");
     }
+
+    
 }

@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Events;
+using TMPro;
+
 
 public class Objects_Interactable_Manager : MonoBehaviour
 {
@@ -17,6 +19,7 @@ public class Objects_Interactable_Manager : MonoBehaviour
     private bool shouldSpawn;
     [SerializeField] float timeToSpawn;
     public bool shouldThisEvenWork = true;
+    [SerializeField] TMP_Text objectHealth;
 
     private ScoreManager scoreManager;
 
@@ -64,14 +67,19 @@ public class Objects_Interactable_Manager : MonoBehaviour
     {
         if (prefab)
         {
+            FileManager tempFileManager = GetComponent<FileManager>();
+            SaveData tempSaveData = tempFileManager.playerData;
             currentObject = Instantiate(prefab);
             currentObjectStatistics = currentObject.GetComponent<Base_Object_System>();
             currentObjectStatistics.setHealth(Random.Range(minHealthValue, maxHealthValue));
-            currentObjectStatistics.setTimeAmount(Random.Range(minLifetime, maxLifetime));
+            int timeValue = Random.Range(minLifetime, maxLifetime);
+            currentObjectStatistics.setTimeAmount(timeValue + tempSaveData.m_PlayerData.TTKBonus);
             currentObjectStatistics.SetInteract(true);
             TTKObject = currentObjectStatistics.checkTimeLeft();
             shouldSpawn = false;
             currentSpawnTime = timeToSpawn;
+            objectHealth.text = currentObject.GetComponent<Base_Object_System>().getHealth().ToString();
+
 
         }
 
@@ -92,6 +100,7 @@ public class Objects_Interactable_Manager : MonoBehaviour
         {
             if(currentObjectStatistics.InteractionStatus())
             {
+                objectHealth.text = currentObject.GetComponent<Base_Object_System>().getHealth().ToString();
                 scoreManager.AdjustTimeTill(TTKObject);
                 TTKObject -= Time.deltaTime;
                 currentObjectStatistics.setTimeAmount(Mathf.Clamp(TTKObject, 0, TTKObject));
@@ -137,7 +146,7 @@ public class Objects_Interactable_Manager : MonoBehaviour
     private void InvokeDeath(bool succsessfulDeath)
     {
         FileManager tempFileManager = GetComponent<FileManager>();
-        SaveData tempSaveData = tempFileManager.returnPlayerData();
+        SaveData tempSaveData = tempFileManager.playerData;
         if(succsessfulDeath)
         {
             int objectPoints = currentObjectStatistics.returnPoints();
@@ -159,6 +168,8 @@ public class Objects_Interactable_Manager : MonoBehaviour
         currentObjectStatistics = null;
         currentObject = null;
         TTKObject = 0;
+        objectHealth.text = "";
+
     }
 
 }

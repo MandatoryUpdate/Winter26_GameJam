@@ -9,8 +9,10 @@ public class PlayerInputs : MonoBehaviour
     [SerializeField] float AttackPerSecond;
     private float timeTillAttack;
 
-    private void Awake()
+    private void Start()
     {
+        FileManager tempFileReference = FindAnyObjectByType<FileManager>(); ;
+        SaveData tempSaveReference = tempFileReference.playerData;
         _mainCamera = Camera.main;
         if (playerDamage <= 0)
         {
@@ -20,8 +22,10 @@ public class PlayerInputs : MonoBehaviour
         {
             AttackPerSecond = 50;
         }
-        timeTillAttack = AttackPerSecond;
+        playerDamage = playerDamage + tempSaveReference.m_PlayerData.attackBonus;
+        timeTillAttack = Mathf.Clamp((AttackPerSecond - tempSaveReference.m_PlayerData.ClickPerSecondBonus), 0, timeTillAttack);
         canAttack = true;
+        Debug.Log(tempSaveReference.toJson());
     }
 
     public void OnClick(InputAction.CallbackContext context)
