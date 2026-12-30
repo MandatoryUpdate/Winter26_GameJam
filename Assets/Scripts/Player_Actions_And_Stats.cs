@@ -11,7 +11,7 @@ public class PlayerInputs : MonoBehaviour
 
     private void Start()
     {
-        FileManager tempFileReference = FindAnyObjectByType<FileManager>(); ;
+        FileManager tempFileReference = GetComponent<FileManager>(); ;
         SaveData tempSaveReference = tempFileReference.playerData;
         _mainCamera = Camera.main;
         if (playerDamage <= 0)

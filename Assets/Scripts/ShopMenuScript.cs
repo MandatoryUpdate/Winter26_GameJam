@@ -30,33 +30,34 @@ public class ShopMenuScript : MonoBehaviour
             basePrice = 10;
         }
         cleanStartUp();
-        menuManager = FindAnyObjectByType<MenuManager>();
+        menuManager = GetComponent<MenuManager>();
 
     }
 
 
     public void addDamageBonus()
     {
-        tempFileReference = FindAnyObjectByType<FileManager>();
+        tempFileReference = GetComponent<FileManager>();
         tempSaveReference = tempFileReference.playerData;
         string pathResult;
-        if (basePrice * (tempSaveReference.m_PlayerData.attackBonus) > 0)
+        if (tempSaveReference.m_PlayerData.attackBonus > 0)
         {
-            if (tempSaveReference.m_PlayerData.totalPoints > basePrice * (tempSaveReference.m_PlayerData.attackBonus) + basePrice)
+            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * (tempSaveReference.m_PlayerData.attackBonus))
             {
                 tempSaveReference.addDamageBonus(1);
-                tempSaveReference.addPoints(-1 * (int)(basePrice * (tempSaveReference.m_PlayerData.attackBonus) + basePrice));
+                tempSaveReference.addPoints(-1 * (int)(basePrice * (tempSaveReference.m_PlayerData.attackBonus)));
 
                 string saveJSON = tempSaveReference.toJson();
                 FileManager.WriteToFile("PlayerSave01", saveJSON);
                 FileManager.LoadFromFile("PlayerSave01", out pathResult);
                 tempFileReference.playerData.LoadFromJson(pathResult);
                 tempSaveReference = tempFileReference.playerData;
+
             }
         }
         else
         {
-            if (tempSaveReference.m_PlayerData.totalPoints > basePrice)
+            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice)
             {
                 tempSaveReference.addDamageBonus(1);
                 tempSaveReference.addPoints(-1 * (int)(basePrice));
@@ -66,6 +67,7 @@ public class ShopMenuScript : MonoBehaviour
                 FileManager.LoadFromFile("PlayerSave01", out pathResult);
                 tempFileReference.playerData.LoadFromJson(pathResult);
                 tempSaveReference = tempFileReference.playerData;
+
             }
 
         }
@@ -73,26 +75,28 @@ public class ShopMenuScript : MonoBehaviour
         playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
         dmgBonusValue.text = "Dmg Value: " + tempSaveReference.m_PlayerData.attackBonus;
         dmgBonusPrice.text = "Dmg Price: " + (basePrice * (tempSaveReference.m_PlayerData.attackBonus) + basePrice);
+
     }
 
     public void addTTKBonus()
     {
-        tempFileReference = FindAnyObjectByType<FileManager>();
+        tempFileReference = GetComponent<FileManager>();
         tempSaveReference = tempFileReference.playerData;
         string pathResult;
 
-        if (basePrice * (tempSaveReference.m_PlayerData.TTKBonus) > 0)
+        if (tempSaveReference.m_PlayerData.TTKBonus > 0)
         {
-            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * (tempSaveReference.m_PlayerData.TTKBonus) + basePrice)
+            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * (tempSaveReference.m_PlayerData.TTKBonus))
             {
                 tempSaveReference.addTTKBonus(1);
-                tempSaveReference.addPoints(-1 * (int)(basePrice * (tempSaveReference.m_PlayerData.TTKBonus) + basePrice));
+                tempSaveReference.addPoints(-1 * (int)(basePrice * (tempSaveReference.m_PlayerData.TTKBonus)));
 
                 string saveJSON = tempSaveReference.toJson();
                 FileManager.WriteToFile("PlayerSave01", saveJSON);
                 FileManager.LoadFromFile("PlayerSave01", out pathResult);
                 tempFileReference.playerData.LoadFromJson(pathResult);
                 tempSaveReference = tempFileReference.playerData;
+
             }
         }
         else
@@ -116,20 +120,21 @@ public class ShopMenuScript : MonoBehaviour
         TTKBonusPrice.text = "TTK Price: " + (basePrice * (tempSaveReference.m_PlayerData.TTKBonus) + basePrice);
 
 
+
     }
 
     public void addCPSBonus()
     {
-        tempFileReference = FindAnyObjectByType<FileManager>();
+        tempFileReference = GetComponent<FileManager>();
         tempSaveReference = tempFileReference.playerData;
         string pathResult;
 
-        if (basePrice * (tempSaveReference.m_PlayerData.ClickPerSecondBonus) > 0)
+        if (tempSaveReference.m_PlayerData.ClickPerSecondBonus > 0)
         {
-            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * ((10*tempSaveReference.m_PlayerData.ClickPerSecondBonus) + basePrice))
+            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * ((10*tempSaveReference.m_PlayerData.ClickPerSecondBonus)))
             {
                 tempSaveReference.addClickBonus(0.1f);
-                tempSaveReference.addPoints(-1 * (int)(basePrice * (10 * tempSaveReference.m_PlayerData.ClickPerSecondBonus) + basePrice));
+                tempSaveReference.addPoints(-1 * (int)(basePrice * (10 * tempSaveReference.m_PlayerData.ClickPerSecondBonus)));
                 string saveJSON = tempSaveReference.toJson();
                 FileManager.WriteToFile("PlayerSave01", saveJSON);
                 FileManager.LoadFromFile("PlayerSave01", out pathResult);
@@ -169,11 +174,11 @@ public class ShopMenuScript : MonoBehaviour
 
     public void mainMenu()
     {
-        tempFileReference = FindAnyObjectByType<FileManager>();
+        tempFileReference = GetComponent<FileManager>();
         string pathResult;
         FileManager.LoadFromFile("PlayerSave01", out pathResult);
         tempFileReference.playerData.LoadFromJson(pathResult);
-        MainMenuScripts shopMenuScript = FindAnyObjectByType<MainMenuScripts>();
+        MainMenuScripts shopMenuScript = GetComponent<MainMenuScripts>();
         shopMenuScript.showPlayerPoints();
         menuManager.setPlayMenu();
     }
@@ -181,7 +186,7 @@ public class ShopMenuScript : MonoBehaviour
     public void cleanStartUp()
     {
 
-        tempFileReference = FindAnyObjectByType<FileManager>();
+        tempFileReference = GetComponent<FileManager>();
         tempSaveReference = tempFileReference.playerData;
 
         playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
@@ -214,7 +219,7 @@ public class ShopMenuScript : MonoBehaviour
         }
         else
         {
-            CPSBonusPrice.text = "CPS Price: " + (basePrice * ((10 * tempSaveReference.m_PlayerData.ClickPerSecondBonus) + basePrice));
+            CPSBonusPrice.text = "CPS Price: " + (basePrice * ((10 * tempSaveReference.m_PlayerData.ClickPerSecondBonus)) + basePrice);
         }
         
     }

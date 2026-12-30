@@ -110,7 +110,7 @@ public class Objects_Interactable_Manager : MonoBehaviour
         else if(shouldSpawn)
         {
             SpawnObject();
-            FindAnyObjectByType<PlayerInputs>().resetAttackState();
+            GetComponent<PlayerInputs>().resetAttackState();
         }
         else if (checkShouldWork())
         {

@@ -11,7 +11,7 @@ public class MainMenuScripts : MonoBehaviour
     private void Start()
     {
         showPlayerPoints();
-        menuManager = FindAnyObjectByType<MenuManager>();
+        menuManager = GetComponent<MenuManager>();
 
     }
     public void PlayGame()
@@ -26,7 +26,7 @@ public class MainMenuScripts : MonoBehaviour
 
     public void showPlayerPoints()
     {
-        FileManager tempData = FindAnyObjectByType<FileManager>();
+        FileManager tempData = GetComponent<FileManager>();
         SaveData tempDataSave = tempData.playerData;
         if(tempDataSave != null)
         {
@@ -48,13 +48,14 @@ public class MainMenuScripts : MonoBehaviour
     }
     public void openShop()
     {
-        FileManager tempFileReference = FindAnyObjectByType<FileManager>();
+        FileManager tempFileReference = GetComponent<FileManager>();
         string pathResult;
         FileManager.LoadFromFile("PlayerSave01", out pathResult);
         tempFileReference.playerData.LoadFromJson(pathResult);
 
-        ShopMenuScript shopMenuScript = FindAnyObjectByType<ShopMenuScript>();
+        ShopMenuScript shopMenuScript = GetComponent<ShopMenuScript>();
         shopMenuScript.cleanStartUp();
+        MenuManager menuManager = GetComponent<MenuManager>();
         menuManager.setLoseMenu(0);
     }
 }
