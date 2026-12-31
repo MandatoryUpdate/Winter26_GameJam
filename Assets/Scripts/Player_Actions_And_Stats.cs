@@ -64,6 +64,7 @@ public class PlayerInputs : MonoBehaviour
          }
         else
         {
+            //Check if the object that was interacted with was something from your inventory
             var isInventoryObject = rayHit.collider.gameObject.GetComponent<InventoryObjectBehavior>();
 
             if (isInventoryObject && isInventoryObject == currentItem)
@@ -86,11 +87,11 @@ public class PlayerInputs : MonoBehaviour
         canAttack = true;
         if (currentItem)
         {
-            timeTillAttack = AttackPerSecond * currentItem.returnTimeEffect();
+            setTTA(AttackPerSecond * currentItem.returnTimeEffect());
         }
         else
         {
-            timeTillAttack = AttackPerSecond;
+            setTTA(timeTillAttack = AttackPerSecond);
         }
     }    
 

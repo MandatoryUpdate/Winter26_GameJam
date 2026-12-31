@@ -26,7 +26,7 @@ public class FileManager : MonoBehaviour
         }
     }
 
-    
+    //Takes a given string and converts it into a save file
     public static bool WriteToFile(string a_FileName, string a_FileContents)
     {
         var fullPath = Path.Combine(Application.persistentDataPath, a_FileName);
@@ -43,6 +43,7 @@ public class FileManager : MonoBehaviour
         return false;
     }
 
+    //Looks for a save file, and converts it into a readable string.
     public static bool LoadFromFile(string a_FileName, out string result)
     {
         var fullPath = Path.Combine(Application.persistentDataPath, a_FileName);

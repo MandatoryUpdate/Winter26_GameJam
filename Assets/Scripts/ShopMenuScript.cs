@@ -34,7 +34,7 @@ public class ShopMenuScript : MonoBehaviour
 
     }
 
-
+    //Method that checks whether or not the player can afford to purchase an item. addCPS and addTTK do the exact same functionality, just for different buttons
     public void addDamageBonus()
     {
         tempFileReference = GetComponent<FileManager>();
@@ -42,9 +42,15 @@ public class ShopMenuScript : MonoBehaviour
         string pathResult;
         FileManager.LoadFromFile("PlayerSave01", out pathResult);
         tempSaveReference.LoadFromJson(pathResult);
+        playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
+        dmgBonusValue.text = "Dmg Value: " + tempSaveReference.m_PlayerData.attackBonus;
+        dmgBonusPrice.text = "Dmg Price: " + (basePrice * (tempSaveReference.m_PlayerData.attackBonus) + basePrice);
+        /*First, a check to see if the player has actually bought anything from here yet. Because the price scaling is based off
+         * the player's current statistics, basePrice * 0 of a bonus means they purchase it for free
+        */
         if (tempSaveReference.m_PlayerData.attackBonus > 0)
         {
-            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * (tempSaveReference.m_PlayerData.attackBonus))
+            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * (tempSaveReference.m_PlayerData.attackBonus) +basePrice)
             {
                 tempSaveReference.addDamageBonus(1);
                 tempSaveReference.addPoints(-1 * (int)(basePrice * (tempSaveReference.m_PlayerData.attackBonus)));
@@ -87,10 +93,13 @@ public class ShopMenuScript : MonoBehaviour
         string pathResult;
         FileManager.LoadFromFile("PlayerSave01", out pathResult);
         tempSaveReference.LoadFromJson(pathResult);
+        playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
+        dmgBonusValue.text = "Dmg Value: " + tempSaveReference.m_PlayerData.attackBonus;
+        dmgBonusPrice.text = "Dmg Price: " + (basePrice * (tempSaveReference.m_PlayerData.attackBonus) + basePrice);
 
         if (tempSaveReference.m_PlayerData.TTKBonus > 0)
         {
-            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * (tempSaveReference.m_PlayerData.TTKBonus))
+            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * (tempSaveReference.m_PlayerData.TTKBonus) + basePrice)
             {
                 tempSaveReference.addTTKBonus(1);
                 tempSaveReference.addPoints(-1 * (int)(basePrice * (tempSaveReference.m_PlayerData.TTKBonus)));
@@ -134,9 +143,12 @@ public class ShopMenuScript : MonoBehaviour
         string pathResult;
         FileManager.LoadFromFile("PlayerSave01", out pathResult);
         tempSaveReference.LoadFromJson(pathResult);
+        playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
+        dmgBonusValue.text = "Dmg Value: " + tempSaveReference.m_PlayerData.attackBonus;
+        dmgBonusPrice.text = "Dmg Price: " + (basePrice * (tempSaveReference.m_PlayerData.attackBonus) + basePrice);
         if (tempSaveReference.m_PlayerData.ClickPerSecondBonus > 0)
         {
-            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * ((10*tempSaveReference.m_PlayerData.ClickPerSecondBonus)))
+            if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * ((10*tempSaveReference.m_PlayerData.ClickPerSecondBonus)) + basePrice)
             {
                 tempSaveReference.addClickBonus(0.1f);
                 tempSaveReference.addPoints(-1 * (int)(basePrice * (10 * tempSaveReference.m_PlayerData.ClickPerSecondBonus)));
@@ -188,6 +200,7 @@ public class ShopMenuScript : MonoBehaviour
         menuManager.setPlayMenu();
     }
 
+    //Just a cleanup method in case the Shop Menu needs to be pulled up. It's just so that the player statistics are shown the most accurate
     public void cleanStartUp()
     {
 

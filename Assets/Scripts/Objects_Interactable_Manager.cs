@@ -96,8 +96,10 @@ public class Objects_Interactable_Manager : MonoBehaviour
 
     private void Update()
     {
+        //Check to see if the Manager currently has an object that's been stored
         if (currentObject)
         {
+            //Checks to see if the player should even be able to interact with the object
             if(currentObjectStatistics.InteractionStatus())
             {
                 objectHealth.text = currentObject.GetComponent<Base_Object_System>().getHealth().ToString();
@@ -107,11 +109,13 @@ public class Objects_Interactable_Manager : MonoBehaviour
                 CheckCurrentObjectStatus();
             }
         }
+        //Assuming there is no object the Manager is controlling, runs a check if the Manager should spawn something now
         else if(shouldSpawn)
         {
             SpawnObject();
             GetComponent<PlayerInputs>().resetAttackState();
         }
+        //Checks to see if the Manager should even be worried about spawning something.
         else if (checkShouldWork())
         {
             currentSpawnTime -= Time.deltaTime;
@@ -122,7 +126,8 @@ public class Objects_Interactable_Manager : MonoBehaviour
             
         }
     }
-
+    
+    //Just checks the current object's status
     private void CheckCurrentObjectStatus()
     {
 
@@ -143,6 +148,7 @@ public class Objects_Interactable_Manager : MonoBehaviour
 
     }
 
+    //Kills the current object the Object Manager is holding
     private void InvokeDeath(bool succsessfulDeath)
     {
         FileManager tempFileManager = GetComponent<FileManager>();

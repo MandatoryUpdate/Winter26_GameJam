@@ -30,12 +30,15 @@ public class Base_Object_System: MonoBehaviour
         }
 
     }
+
+    //Just a method that takes in the amount of damage the Object has taken, assigning it.
     public void takeDamage(int damageTaken)
     {
         setHealth(Mathf.Clamp(health - damageTaken, 0, health));
 
     }
 
+    //Bunch of set and get methods that assign extraneous values into the Object's variables.
     public int returnPoints()
     {
         return pointsGiven;

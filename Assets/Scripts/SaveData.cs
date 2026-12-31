@@ -17,11 +17,13 @@ public class SaveData
     public PlayerData m_PlayerData;
     public List<ItemData> playerInventory;
 
+    //Converts a given string into a Json file to be saved.
     public string toJson()
     {
         return JsonUtility.ToJson(this);
     }
 
+    //Converts the JsonUtility Save file into a string that the File Manager can read
     public void LoadFromJson(string a_Json)
     {
         JsonUtility.FromJsonOverwrite(a_Json, this);
@@ -47,6 +49,7 @@ public class SaveData
         m_PlayerData.ClickPerSecondBonus += value;
     }
 
+    //This interface is useless.
     public interface ISaveable
     {
         void PopulateSaveData(SaveData a_SaveData);
