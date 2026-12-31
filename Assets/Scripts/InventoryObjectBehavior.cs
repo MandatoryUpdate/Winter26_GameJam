@@ -6,13 +6,17 @@ public class InventoryObjectBehavior : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        SpriteRenderer icon = GetComponent<SpriteRenderer>();
-        if (icon != null)
+        if(itemData)
         {
-            icon.sprite = itemData.icon;
+            SpriteRenderer icon = GetComponent<SpriteRenderer>();
+            if (icon != null)
+            {
+                icon.sprite = itemData.icon;
+            }
+
         }
         Debug.Log("I exist");
-        
+
     }
 
 

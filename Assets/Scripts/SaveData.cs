@@ -49,6 +49,12 @@ public class SaveData
         m_PlayerData.ClickPerSecondBonus += value;
     }
 
+    public void addItem(ItemData value)
+    {
+        playerInventory.Add(value);
+    }
+
+
     //This interface is useless.
     public interface ISaveable
     {

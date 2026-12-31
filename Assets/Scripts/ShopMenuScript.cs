@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 using TMPro;
 
 
@@ -16,7 +17,12 @@ public class ShopMenuScript : MonoBehaviour
     [SerializeField] TMP_Text CPSBonusValue;
     [SerializeField] TMP_Text CPSBonusPrice;
     [SerializeField] int basePrice;
+    [SerializeField] int item1Price;
+    [SerializeField] int item2Price;
+    [SerializeField] int item3Price;
+    [SerializeField] List<ItemData> listofItems;
 
+    private List<bool> itemBuyStates;
     private MenuManager menuManager;
 
 
@@ -25,12 +31,19 @@ public class ShopMenuScript : MonoBehaviour
 
     private void Start()
     {
+        itemBuyStates = new List<bool>();
         if (basePrice <= 0)
         {
             basePrice = 10;
         }
+        for (int i = 0; i < listofItems.Count; i++)
+        {
+            itemBuyStates.Add(true);
+            Debug.Log(itemBuyStates);
+        }
         cleanStartUp();
         menuManager = GetComponent<MenuManager>();
+
 
     }
 
@@ -241,6 +254,55 @@ public class ShopMenuScript : MonoBehaviour
         {
             CPSBonusPrice.text = "CPS Price: " + (basePrice * ((10 * tempSaveReference.m_PlayerData.ClickPerSecondBonus)) + basePrice);
         }
-        
+
+        checkPurchaseStates();
+    }
+
+    public void buyItem1()
+    {
+        tempFileReference = GetComponent<FileManager>();
+        string pathResult = "";
+        FileManager.LoadFromFile("PlayerSave01", out pathResult);
+        tempSaveReference = tempFileReference.playerData;
+        tempSaveReference.LoadFromJson(pathResult);
+        if (itemBuyStates[0] == true)
+        {
+            Debug.Log("You can purchase this");
+            if(tempSaveReference.m_PlayerData.totalPoints > item1Price)
+            {
+                tempSaveReference.addItem(listofItems[0]);
+                tempSaveReference.addPoints(-1 * (item1Price));
+                string saveJSON = tempSaveReference.toJson();
+                FileManager.WriteToFile("PlayerSave01", saveJSON);
+                FileManager.LoadFromFile("PlayerSave01", out pathResult);
+                checkPurchaseStates();
+            }
+
+        }
+        else
+        {
+            Debug.Log("You canNOT purchase this");
+        }
+        playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
+
+    }
+
+    public void checkPurchaseStates()
+    {
+        tempFileReference = GetComponent<FileManager>();
+        string pathresult = "";
+        FileManager.LoadFromFile("PlayerSave01", out pathresult);
+        tempFileReference.playerData.LoadFromJson(pathresult);
+        tempSaveReference = tempFileReference.playerData;
+        List<ItemData> playerInventory = tempSaveReference.playerInventory;
+
+        for (int i = 0; i < playerInventory.Count; i++)
+        {
+            if (playerInventory[i] == listofItems[i])
+            {
+                itemBuyStates[i] = false;
+            }
+        }
+        Debug.Log(tempSaveReference.toJson());
     }
 }

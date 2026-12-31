@@ -75,7 +75,7 @@ public class PlayerInputs : MonoBehaviour
             {
                 Debug.Log("This is a thing");
                 currentItem = isInventoryObject;
-                Debug.Log(currentItem.returnDamageBonus());
+                Debug.Log(playerDamage + currentItem.returnDamageBonus());
             }
         }
          

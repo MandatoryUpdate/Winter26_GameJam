@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5930337049680740503}
   - component: {fileID: 278248416623409343}
   m_Layer: 0
-  m_Name: defaultInventoryObject 1
+  m_Name: inventoryPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
