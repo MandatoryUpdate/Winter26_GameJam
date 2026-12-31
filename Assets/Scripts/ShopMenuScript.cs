@@ -255,7 +255,6 @@ public class ShopMenuScript : MonoBehaviour
             CPSBonusPrice.text = "CPS Price: " + (basePrice * ((10 * tempSaveReference.m_PlayerData.ClickPerSecondBonus)) + basePrice);
         }
 
-        checkPurchaseStates();
     }
 
     public void buyItem1()
@@ -265,7 +264,7 @@ public class ShopMenuScript : MonoBehaviour
         FileManager.LoadFromFile("PlayerSave01", out pathResult);
         tempSaveReference = tempFileReference.playerData;
         tempSaveReference.LoadFromJson(pathResult);
-        if (itemBuyStates[0] == true)
+        if (checkPurchaseStates(listofItems[0]))
         {
             Debug.Log("You can purchase this");
             if(tempSaveReference.m_PlayerData.totalPoints > item1Price)
@@ -275,7 +274,6 @@ public class ShopMenuScript : MonoBehaviour
                 string saveJSON = tempSaveReference.toJson();
                 FileManager.WriteToFile("PlayerSave01", saveJSON);
                 FileManager.LoadFromFile("PlayerSave01", out pathResult);
-                checkPurchaseStates();
             }
 
         }
@@ -287,7 +285,7 @@ public class ShopMenuScript : MonoBehaviour
 
     }
 
-    public void checkPurchaseStates()
+    public bool checkPurchaseStates(ItemData checkedValue)
     {
         tempFileReference = GetComponent<FileManager>();
         string pathresult = "";
@@ -298,11 +296,12 @@ public class ShopMenuScript : MonoBehaviour
 
         for (int i = 0; i < playerInventory.Count; i++)
         {
-            if (playerInventory[i] == listofItems[i])
+            if (checkedValue == playerInventory[i])
             {
-                itemBuyStates[i] = false;
+                return false;
             }
         }
         Debug.Log(tempSaveReference.toJson());
+        return true;
     }
 }
