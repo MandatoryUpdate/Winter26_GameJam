@@ -5,17 +5,9 @@ public class ItemData : ScriptableObject
 {
     public Sprite icon;
     public string itemName;
-    public float clickTimeBonus;
+    public float clickTimeEffect;
     public int damageBonus;
+    public bool triggerEvent;
 
 
-    public int returnDamageBonus()
-    {
-        return damageBonus;
-    }
-
-    public float returnClickTimeBonus()
-    {
-        return clickTimeBonus;
-    }
 }

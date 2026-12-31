@@ -40,6 +40,8 @@ public class ShopMenuScript : MonoBehaviour
         tempFileReference = GetComponent<FileManager>();
         tempSaveReference = tempFileReference.playerData;
         string pathResult;
+        FileManager.LoadFromFile("PlayerSave01", out pathResult);
+        tempSaveReference.LoadFromJson(pathResult);
         if (tempSaveReference.m_PlayerData.attackBonus > 0)
         {
             if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * (tempSaveReference.m_PlayerData.attackBonus))
@@ -83,6 +85,8 @@ public class ShopMenuScript : MonoBehaviour
         tempFileReference = GetComponent<FileManager>();
         tempSaveReference = tempFileReference.playerData;
         string pathResult;
+        FileManager.LoadFromFile("PlayerSave01", out pathResult);
+        tempSaveReference.LoadFromJson(pathResult);
 
         if (tempSaveReference.m_PlayerData.TTKBonus > 0)
         {
@@ -128,7 +132,8 @@ public class ShopMenuScript : MonoBehaviour
         tempFileReference = GetComponent<FileManager>();
         tempSaveReference = tempFileReference.playerData;
         string pathResult;
-
+        FileManager.LoadFromFile("PlayerSave01", out pathResult);
+        tempSaveReference.LoadFromJson(pathResult);
         if (tempSaveReference.m_PlayerData.ClickPerSecondBonus > 0)
         {
             if (tempSaveReference.m_PlayerData.totalPoints >= basePrice * ((10*tempSaveReference.m_PlayerData.ClickPerSecondBonus)))
@@ -187,8 +192,10 @@ public class ShopMenuScript : MonoBehaviour
     {
 
         tempFileReference = GetComponent<FileManager>();
+        string pathresult = "";
+        FileManager.LoadFromFile("PlayerSave01", out pathresult);
         tempSaveReference = tempFileReference.playerData;
-
+        tempSaveReference.LoadFromJson(pathresult);
         playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
         dmgBonusValue.text = "Dmg Value: " + tempSaveReference.m_PlayerData.attackBonus;
         TTKBonusValue.text = "TTK Value: " + tempSaveReference.m_PlayerData.TTKBonus;

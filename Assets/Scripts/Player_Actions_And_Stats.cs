@@ -8,6 +8,7 @@ public class PlayerInputs : MonoBehaviour
     private bool canAttack;
     [SerializeField] float AttackPerSecond;
     private float timeTillAttack;
+    private InventoryObjectBehavior currentItem;
 
     private void Start()
     {
@@ -41,28 +42,56 @@ public class PlayerInputs : MonoBehaviour
 
         //Check to see if the referenced object has the Base_Object_Health component
 
-            var referencedObjectHealth = rayHit.collider.gameObject.GetComponent<Base_Object_System>();
+        var referencedObjectHealth = rayHit.collider.gameObject.GetComponent<Base_Object_System>();
 
-            if (referencedObjectHealth != null)
-            {
-                if(canAttack)
+        if (referencedObjectHealth != null)
+         {
+          if(canAttack)
+           {
+                if(currentItem)
+                {
+                    referencedObjectHealth.takeDamage(playerDamage + currentItem.returnDamageBonus());
+                }
+                else
                 {
                     referencedObjectHealth.takeDamage(playerDamage);
-                    canAttack = false;
 
                 }
+                canAttack = false;
+
+           }
                 
+         }
+        else
+        {
+            var isInventoryObject = rayHit.collider.gameObject.GetComponent<InventoryObjectBehavior>();
+
+            if (isInventoryObject && isInventoryObject == currentItem)
+            {
+                currentItem = null;
             }
+            else if(isInventoryObject)
+            {
+                Debug.Log("This is a thing");
+                currentItem = isInventoryObject;
+                Debug.Log(currentItem.returnDamageBonus());
+            }
+        }
+         
 
-            
-
-        
     }
 
     public void resetAttackState()
     {
         canAttack = true;
-        timeTillAttack = AttackPerSecond;
+        if (currentItem)
+        {
+            timeTillAttack = AttackPerSecond * currentItem.returnTimeEffect();
+        }
+        else
+        {
+            timeTillAttack = AttackPerSecond;
+        }
     }    
 
     private float returnTTA()
@@ -80,7 +109,8 @@ public class PlayerInputs : MonoBehaviour
         if(!canAttack && timeTillAttack <= 0)
         {
             canAttack = true;
-            timeTillAttack = AttackPerSecond;
+            resetAttackState();
+            
         }
         else if(!canAttack && timeTillAttack >=0)
         {

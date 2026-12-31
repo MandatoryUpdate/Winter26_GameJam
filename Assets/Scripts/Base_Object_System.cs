@@ -7,6 +7,8 @@ public class Base_Object_System: MonoBehaviour
     private bool canInteract;
     private int pointsGiven;
     private float lifetime;
+    public Sprite icon;
+    public AudioSource deathSound;
 
     private void Awake()
     {
@@ -20,6 +22,12 @@ public class Base_Object_System: MonoBehaviour
         lifetime = 1;
         canInteract = false;
         pointsGiven = (int)Mathf.Ceil((Random.Range(100, 1000)/10));
+        
+        if(icon)
+        {
+            SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+            spriteRenderer.sprite = icon;
+        }
 
     }
     public void takeDamage(int damageTaken)
@@ -59,6 +67,11 @@ public class Base_Object_System: MonoBehaviour
     public void SetInteract(bool value)
     {
         canInteract = value;
+    }
+
+    public AudioSource returnAudio()
+    {
+        return deathSound;
     }
 
 }

@@ -163,6 +163,11 @@ public class Objects_Interactable_Manager : MonoBehaviour
             scoreManager.addFailedItem();
 
         }
+        if(currentObject.GetComponent<Base_Object_System>().returnAudio())
+        {
+            currentObject.GetComponent<Base_Object_System>().returnAudio().Play();
+                
+        }
         scoreManager.AdjustTimeTill(0);
         Destroy(currentObject);
         currentObjectStatistics = null;
