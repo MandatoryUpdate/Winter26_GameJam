@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class PlayerInputs : MonoBehaviour
 {
@@ -9,11 +10,16 @@ public class PlayerInputs : MonoBehaviour
     [SerializeField] float AttackPerSecond;
     private float timeTillAttack;
     private InventoryObjectBehavior currentItem;
+    public GameObject InventoryPrefab;
+    public GameObject inventoryPosition;
+    private List<ItemData> inventoryReference;
+    private List<GameObject> inventory;
 
     private void Start()
     {
         FileManager tempFileReference = GetComponent<FileManager>(); ;
         SaveData tempSaveReference = tempFileReference.playerData;
+        inventory = new List<GameObject>();
         _mainCamera = Camera.main;
         if (playerDamage <= 0)
         {
@@ -26,7 +32,35 @@ public class PlayerInputs : MonoBehaviour
         playerDamage = playerDamage + tempSaveReference.m_PlayerData.attackBonus;
         timeTillAttack = Mathf.Clamp((AttackPerSecond - tempSaveReference.m_PlayerData.ClickPerSecondBonus), 0, timeTillAttack);
         canAttack = true;
-        Debug.Log(tempSaveReference.toJson());
+        inventoryReference = tempSaveReference.playerInventory;
+
+        Transform currentPosition = inventoryPosition.transform;
+        float positionXDeformer = 0;
+
+        for (int i = 0; i < inventoryReference.Count; i++)
+        {
+            if(i == 0)
+            {
+            GameObject firstReference = Instantiate(InventoryPrefab);
+            firstReference.transform.position = currentPosition.position;
+            firstReference.GetComponent<InventoryObjectBehavior>().itemData = inventoryReference[i];
+            positionXDeformer = firstReference.GetComponent<SpriteRenderer>().bounds.size.x;
+            Debug.Log(firstReference.transform.position);
+            inventory.Add(firstReference);
+
+            }
+            else
+            {
+                currentPosition.position = new Vector3(currentPosition.position.x + positionXDeformer + 5, currentPosition.position.y, currentPosition.position.z);
+                GameObject tempReference = Instantiate(InventoryPrefab);
+                tempReference.transform.position = currentPosition.position;
+                tempReference.GetComponent<InventoryObjectBehavior>().itemData = inventoryReference[i];
+                Debug.Log(tempReference.transform.position);
+                inventory.Add(tempReference);
+
+            }
+
+        }
     }
 
     public void OnClick(InputAction.CallbackContext context)
@@ -117,6 +151,14 @@ public class PlayerInputs : MonoBehaviour
         {
             timeTillAttack -= Time.deltaTime;
            
+        }
+    }
+
+    public void deleteInventory()
+    {
+        for (int i = 0; i < inventory.Count; i++)
+        {
+            Destroy(inventory[i]);
         }
     }
 }

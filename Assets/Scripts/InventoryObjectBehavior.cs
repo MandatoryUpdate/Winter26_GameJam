@@ -15,7 +15,6 @@ public class InventoryObjectBehavior : MonoBehaviour
             }
 
         }
-        Debug.Log("I exist");
 
     }
 

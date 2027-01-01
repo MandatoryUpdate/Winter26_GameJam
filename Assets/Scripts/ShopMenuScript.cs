@@ -21,6 +21,10 @@ public class ShopMenuScript : MonoBehaviour
     [SerializeField] int item2Price;
     [SerializeField] int item3Price;
     [SerializeField] List<ItemData> listofItems;
+    [SerializeField] TMP_Text itemOneText;
+    [SerializeField] TMP_Text itemTwoText;
+    [SerializeField] TMP_Text itemThreeText;
+
 
     private List<bool> itemBuyStates;
     private MenuManager menuManager;
@@ -255,6 +259,31 @@ public class ShopMenuScript : MonoBehaviour
             CPSBonusPrice.text = "CPS Price: " + (basePrice * ((10 * tempSaveReference.m_PlayerData.ClickPerSecondBonus)) + basePrice);
         }
 
+        if(tempSaveReference.playerInventory.Count > 0 && checkPurchaseStates(listofItems[0]))
+        {
+            itemOneText.text = "Purchased";
+        }
+        else
+        {
+            itemOneText.text = "Item 1 price: " + item1Price;
+        }
+        if (tempSaveReference.playerInventory.Count > 0 && checkPurchaseStates(listofItems[1]))
+        {
+            itemTwoText.text = "Purchased";
+        }
+        else
+        {
+            itemTwoText.text = "Item 2 price: " + item2Price;
+        }
+        if (tempSaveReference.playerInventory.Count > 0 && checkPurchaseStates(listofItems[2]))
+        {
+            itemThreeText.text = "Purchased";
+        }
+        else
+        {
+            itemThreeText.text = "Item 3 price: " + item3Price;
+        }
+
     }
 
     public void buyItem1()
@@ -262,8 +291,9 @@ public class ShopMenuScript : MonoBehaviour
         tempFileReference = GetComponent<FileManager>();
         string pathResult = "";
         FileManager.LoadFromFile("PlayerSave01", out pathResult);
-        tempSaveReference = tempFileReference.playerData;
         tempSaveReference.LoadFromJson(pathResult);
+        tempSaveReference = tempFileReference.playerData;
+
         if (checkPurchaseStates(listofItems[0]))
         {
             Debug.Log("You can purchase this");
@@ -274,6 +304,73 @@ public class ShopMenuScript : MonoBehaviour
                 string saveJSON = tempSaveReference.toJson();
                 FileManager.WriteToFile("PlayerSave01", saveJSON);
                 FileManager.LoadFromFile("PlayerSave01", out pathResult);
+                tempSaveReference.LoadFromJson(pathResult);
+                tempSaveReference = tempFileReference.playerData;
+                itemOneText.text = "Purchased";
+            }
+
+        }
+        else
+        {
+            Debug.Log("You canNOT purchase this");
+        }
+        playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
+
+
+    }
+
+    public void buyItem2()
+    {
+        tempFileReference = GetComponent<FileManager>();
+        string pathResult = "";
+        FileManager.LoadFromFile("PlayerSave01", out pathResult);
+        tempSaveReference.LoadFromJson(pathResult);
+        tempSaveReference = tempFileReference.playerData;
+
+        if (checkPurchaseStates(listofItems[1]))
+        {
+            Debug.Log("You can purchase this");
+            if (tempSaveReference.m_PlayerData.totalPoints > item2Price)
+            {
+                tempSaveReference.addItem(listofItems[0]);
+                tempSaveReference.addPoints(-1 * (item2Price));
+                string saveJSON = tempSaveReference.toJson();
+                FileManager.WriteToFile("PlayerSave01", saveJSON);
+                FileManager.LoadFromFile("PlayerSave01", out pathResult);
+                tempSaveReference.LoadFromJson(pathResult);
+                tempSaveReference = tempFileReference.playerData;
+                itemTwoText.text = "Purchased";
+            }
+
+        }
+        else
+        {
+            Debug.Log("You canNOT purchase this");
+        }
+        playerPoints.text = "Points: " + tempSaveReference.m_PlayerData.totalPoints;
+
+    }
+
+    public void buyItem3()
+    {
+        tempFileReference = GetComponent<FileManager>();
+        string pathResult = "";
+        FileManager.LoadFromFile("PlayerSave01", out pathResult);
+        tempSaveReference.LoadFromJson(pathResult);
+        tempSaveReference = tempFileReference.playerData;
+        if (checkPurchaseStates(listofItems[2]))
+        {
+            Debug.Log("You can purchase this");
+            if (tempSaveReference.m_PlayerData.totalPoints > item2Price)
+            {
+                tempSaveReference.addItem(listofItems[2]);
+                tempSaveReference.addPoints(-1 * (item2Price));
+                string saveJSON = tempSaveReference.toJson();
+                FileManager.WriteToFile("PlayerSave01", saveJSON);
+                FileManager.LoadFromFile("PlayerSave01", out pathResult);
+                tempSaveReference.LoadFromJson(pathResult);
+                tempSaveReference = tempFileReference.playerData;
+                itemThreeText.text = "Purchased";
             }
 
         }

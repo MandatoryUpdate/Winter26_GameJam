@@ -15,5 +15,5 @@ MonoBehaviour:
   icon: {fileID: 6813041590315154873, guid: 57b0b3bb92c59e04f8ebd2de50d93920, type: 3}
   itemName: 
   clickTimeEffect: 0.5
-  damageBonus: 0
+  damageBonus: 4
   triggerEvent: 0

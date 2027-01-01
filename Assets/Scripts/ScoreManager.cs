@@ -62,6 +62,8 @@ public class ScoreManager : MonoBehaviour
         if(failedItems >= maxAllowedLost)
         {
             objectManager.setShouldThisEvenWork(false);
+            PlayerInputs playerReference = GetComponent<PlayerInputs>();
+            playerReference.deleteInventory();
             menuManager.setLoseMenu(points);
         }
     }
